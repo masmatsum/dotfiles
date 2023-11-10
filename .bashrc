@@ -76,7 +76,9 @@ case ${OSTYPE} in
     alias date-iso-8601='date +"%Y-%m-%dT%H:%M:%S%z"'
     alias date-iso-8601-utc='date -u +"%Y-%m-%dT%H:%M:%SZ"'
     alias beep-multi='printf "\a\a\a\a\a"'
-    is_regular_readable_file ~/.my_functions_mac.sh && . ~/.my_functions_mac.sh
+    if [ is_regular_readable_file ~/.my_functions_mac.sh ]; then
+      source ~/.my_functions_mac.sh
+    fi
     ;;
   msys)
     alias ls='ls --color=auto'
@@ -90,5 +92,7 @@ case ${OSTYPE} in
     ;;
 esac
 
-# ------------- Project-specific settings --------------
-is_regular_readable_file ~/.my_bashrc_for_proj.sh && . ~/.my_bashrc_for_proj.sh
+# Load project-specific settings
+if [ is_regular_readable_file ~/.my_bashrc_for_proj.sh ]; then
+  source ~/.my_bashrc_for_proj.sh
+fi
