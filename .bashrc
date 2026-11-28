@@ -80,15 +80,13 @@ case ${OSTYPE} in
       source ~/.my_functions_mac.sh
     fi
     ;;
-  msys)
+  msys* | cygwin*)
     alias ls='ls --color=auto'
     alias la='ls -a --color=auto'
     alias l1='ls -1 --color=auto'
     # Choose --time-style=iso _OR_ --time-style=long-iso
     alias ll='ls -l --color=auto --time-style=iso'
     alias lla='ls -la --color=auto --time-style=iso'
-    ;;
-  cygwin)
     ;;
 esac
 
