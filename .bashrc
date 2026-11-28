@@ -90,6 +90,9 @@ case ${OSTYPE} in
     ;;
 esac
 
+# mise (https://mise.jdx.dev/)
+eval "$(mise activate bash)"
+
 # Load project-specific settings
 if [ is_regular_readable_file ~/.my_bashrc_for_proj.sh ]; then
   source ~/.my_bashrc_for_proj.sh
