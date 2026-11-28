@@ -1,0 +1,18 @@
+// Note: .code-workspace の例（設定フォルダー等のワークスペース）
+
+{
+	"folders": [
+		{
+			"name": "My dotfiles",
+			"path": "masmatsum/dotfiles"
+		},
+		{
+			"path": "../Documents/PowerShell"
+		},
+		{
+			"name": "Microsoft.WindowsTerminal > LocalState",
+			"path": "C:/Users/[UserName]/AppData/Local/Packages/Microsoft.WindowsTerminal_[xxxxxxxx]/LocalState"
+		}
+	],
+	"settings": {}
+}
