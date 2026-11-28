@@ -1,0 +1,3 @@
+echo "Load /d/Users/$USERNAME/.bashrc"
+
+# ...Settings (alias, function definition, etc.)...
