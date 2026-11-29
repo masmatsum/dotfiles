@@ -10,13 +10,13 @@
 
 
 # [http]
-#         sslVerify = false
-#         proxy = http://host:port
+#	sslVerify = false
+#	proxy = http://host:port
 # [https]
-#         proxy = http://host:port
+#	proxy = http://host:port
 # [user]
-#         name = xxx
-#         email = xxx@example.com
+#	name = xxx
+#	email = xxx@example.com
 
 
 [alias]
