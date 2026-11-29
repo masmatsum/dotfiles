@@ -1,3 +1,6 @@
+# 作成する設定ファイル： $XDG_CONFIG_HOME/git/config
+# (`XDG_CONFIG_HOME` 環境変数が未設定の場合、 $HOME/.config/git/config となる)
+
 [user]
 	name = masmatsum
 	email = 8317204+masmatsum@users.noreply.github.com
