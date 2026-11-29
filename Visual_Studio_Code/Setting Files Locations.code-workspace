@@ -1,10 +1,11 @@
 // Note: .code-workspace の例（設定フォルダー等のワークスペース）
+// `[UserName]` 等は実際の名前に変える
 
 {
 	"folders": [
 		{
 			"name": "My dotfiles",
-			"path": "masmatsum/dotfiles"
+			"path": "./masmatsum/dotfiles"
 		},
 		{
 			"path": "../Documents/PowerShell"
@@ -12,6 +13,14 @@
 		{
 			"name": "Microsoft.WindowsTerminal > LocalState",
 			"path": "C:/Users/[UserName]/AppData/Local/Packages/Microsoft.WindowsTerminal_[xxxxxxxx]/LocalState"
+		},
+		{
+			"name": "C drive > .config",
+			"path": "C:/Users/[UserName]/.config"
+		},
+		{
+			"name": "D drive > .config",
+			"path": "D:/Users/[UserName]/.config"
 		}
 	],
 	"settings": {}
