@@ -1,0 +1,26 @@
+[user]
+	name = masmatsum
+	email = 8317204+masmatsum@users.noreply.github.com
+
+[core]
+	autocrlf = false
+
+[alias]
+	st = status
+	di = diff
+	br = branch
+	co = checkout
+	ci = commit
+	sm = submodule
+
+# [http]
+#	sslVerify = false
+#	proxy = http://host:port
+# [https]
+#	proxy = http://host:port
+# [user]
+#	name = xxx
+#	email = xxx@example.com
+
+[merge]
+	conflictStyle = diff3

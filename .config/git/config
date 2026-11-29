@@ -1,31 +1,12 @@
 # 作成する設定ファイル： $XDG_CONFIG_HOME/git/config
 # (`XDG_CONFIG_HOME` 環境変数が未設定の場合、 $HOME/.config/git/config となる)
 
-[user]
-	name = masmatsum
-	email = 8317204+masmatsum@users.noreply.github.com
-
-[core]
-	autocrlf = false
-
-
-# [http]
-#	sslVerify = false
-#	proxy = http://host:port
-# [https]
-#	proxy = http://host:port
-# [user]
-#	name = xxx
-#	email = xxx@example.com
-
-
-[alias]
-	st = status
-	di = diff
-	br = branch
-	co = checkout
-	ci = commit
-	sm = submodule
-
-[merge]
-	conflictStyle = diff3
+[include]
+	path = ~/.config/git/my-git-config
+#
+#	記述例
+#	path = my-git-config
+#	path = ~/.config/git/my-git-config
+#
+#	Windows の場合の記述例
+#	path = D:/Users/[Username]/.config/git/my-git-config
