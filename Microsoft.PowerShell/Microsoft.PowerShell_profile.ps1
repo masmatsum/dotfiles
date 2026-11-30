@@ -6,7 +6,7 @@ PowerShell のデフォルト（`TabCompleteNext`）では、入力キーにマ�
 1個めの候補を表示する（さらに Tab キーを押していくと2個めの候補、3個めの候補、と順番に表示していく）。
 `Complete` にすると bash 同様の振る舞いになる
 #>
-# Set-PSReadLineKeyHandler -Key Tab -Function Complete
+Set-PSReadLineKeyHandler -Key Tab -Function Complete
 
-# mise
-# (&mise activate pwsh) | Out-String | Invoke-Expression
+# mise-en-place (mise, https://mise.jdx.dev/)
+(&mise activate pwsh) | Out-String | Invoke-Expression
