@@ -1,4 +1,4 @@
-echo "Load Microsoft.PowerShell_profile.ps1"
+Write-Host "Load Microsoft.PowerShell_profile.ps1"
 
 # ------------- Key bindings -------------
 
