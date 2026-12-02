@@ -48,8 +48,9 @@ Set-Alias -Name openDevTabs -Value Open-DevTab
 # ------------- Dev tools etc. management -------------
 
 # mise-en-place (mise, https://mise.jdx.dev/)
-(&mise activate pwsh) | Out-String | Invoke-Expression
-
+if (Get-Command mise -ErrorAction SilentlyContinue) {
+    (& mise activate pwsh) | Out-String | Invoke-Expression
+}
 
 # ------------- Virtualization -------------
 
