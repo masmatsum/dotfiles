@@ -25,7 +25,7 @@ Remove-PSReadLineKeyHandler -Chord Shift+Tab
 
 # 各種開発プロジェクトを格納するディレクトリー
 # （※実際のフォルダー構成にしたがって記述する）
-$DevProjectsRoot = "D:/Users/$env:USERNAME/Projects"
+$DevProjectsRoot = "D:/Users/$env:USERNAME/DevProjects"
 
 # ------------- Move to dir, open dirs, etc. -------------
 
@@ -40,7 +40,7 @@ function Open-DevTab {
     # （※以下はあくまでも例示。実際のプロファイルやフォルダーの構成にしたがって記述する）
     wt `
         new-tab -p "PowerShell" -d $DevProjectsRoot `
-        ';' new-tab -p "Ubuntu" -d ~/Projects
+        ';' new-tab -p "Ubuntu" -d ~/DevProjects
 }
 Set-Alias -Name openDevTabs -Value Open-DevTab
 
