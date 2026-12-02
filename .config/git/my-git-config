@@ -3,7 +3,19 @@
 	email = 8317204+masmatsum@users.noreply.github.com
 
 [core]
-	autocrlf = false
+	autocrlf = input
+
+# メモ：
+# `core.autocrlf` の設定値について。
+# 基本的には、
+# - Windows なら `input` にする
+# - Mac なら `input` または `false` にする
+# のがよさそう。
+# もし開発プロジェクトで指定がある場合は、それに従う。
+#
+# なお、以下のこともこの件に関連する場合がある：
+# - `core.eol` の設定値（`autocrlf = false` のときだけ効く）
+# - リポジトリー内の `.gitattributes` ファイルの `text` 属性や `eol` 属性の記述
 
 [alias]
 	st = status
