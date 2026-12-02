@@ -29,8 +29,12 @@ $DevProjectsRoot = "D:/Users/$env:USERNAME/Projects"
 
 # ------------- Move to dir, open dirs, etc. -------------
 
-# ターミナルソフトで複数のタブを開く（それぞれ、所定のカレントディレクトリーを指定して開く）
-function openDevTabs {
+function Open-DevTab {
+    <#
+    .SYNOPSIS
+    ターミナルソフトで複数のタブを開く（それぞれ、所定のカレントディレクトリーを指定して開く）
+    #>
+
     # `new-tab` の `-p` でプロファイル名を指定できる（"PowerShell" は PowerShell 7）。`-p` 未指定の場合はデフォルトのプロファイルでタブを開く
     # `new-tab` の `-d` で開始ディレクトリーを指定できる
     # （※以下はあくまでも例示。実際のプロファイルやフォルダーの構成にしたがって記述する）
@@ -38,6 +42,8 @@ function openDevTabs {
         new-tab -p "PowerShell" -d $DevProjectsRoot `
         ';' new-tab -p "Ubuntu" -d ~/Projects
 }
+Set-Alias -Name openDevTabs -Value Open-DevTab
+
 
 # ------------- Dev tools etc. management -------------
 
@@ -47,25 +53,41 @@ function openDevTabs {
 
 # ------------- Virtualization -------------
 
-# `docker ps` の表示カラムをシンプルにしたもの
-function dockerPsSimple {
+function Get-DockerContainerSummary {
+    <#
+    .SYNOPSIS
+    `docker ps` の表示カラムをシンプルにしたもの
+
+    .EXAMPLE
+    Get-DockerContainerSummary -a
+    # => 停止中のコンテナーも含めて表示する（引数はそのまま `docker ps` に渡される）
+    #>
     docker ps --format "table {{.ID}}\t{{.Names}}\t{{.Status}}\t{{truncate .Ports 25}}\t{{.Image}}" @args
 }
+Set-Alias -Name dockerPsSimple -Value Get-DockerContainerSummary
 
 # ------------- Version control (Git) -------------
 
-<#
-`git worktree add <path> ...` をラップしたコマンド。
-引数として suffix を指定すると、カレントディレクトリー（Gitリポジトリー）と同じ階層に、元ディレクトリと同じ prefix を持つワークツリーを作成する
+function Add-GitWorktree {
+    <#
+    .SYNOPSIS
+    `git worktree add <path> ...` をラップしたコマンド
 
-呼び出しイメージ
-```
-cd repo-a
-gitWorktreeAdd __2 feature/a
-# => `git worktree add ../repo-a__2 feature/a` が実行される
-```
-#>
-function gitWorktreeAdd {
+    .DESCRIPTION
+    引数として suffix を指定すると、カレントディレクトリー（Gitリポジトリー）と同じ階層に、元ディレクトリと同じ prefix を持つワークツリーを作成する
+
+    .PARAMETER Suffix
+    元のディレクトリー名の末尾に付ける文字列
+
+    .PARAMETER RemainingArgs
+    `git worktree add` にそのまま渡す残りの引数
+
+    .EXAMPLE
+    cd repo-a
+    Add-GitWorktree __2 feature/a
+    # => `git worktree add ../repo-a__2 feature/a` が実行される
+    #>
+    [CmdletBinding()]
     param(
         [Parameter(Mandatory)]
         [string]$Suffix,
@@ -85,3 +107,4 @@ function gitWorktreeAdd {
 
     git worktree add $worktreePath @RemainingArgs
 }
+Set-Alias -Name gitWorktreeAdd -Value Add-GitWorktree
