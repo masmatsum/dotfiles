@@ -8,13 +8,13 @@ PowerShell のデフォルト（`TabCompleteNext`）では、入力キーにマ�
 1個めの候補を表示する（さらに Tab キーを押していくと2個めの候補、3個めの候補、と順番に表示していく）。
 `Complete` にすると bash 同様の振る舞いになる
 #>
-Set-PSReadLineKeyHandler -Key Tab -Function Complete
+Set-PSReadLineKeyHandler -Chord Tab -Function Complete
 
 <#
 Shift+Tab キー押下時の挙動を変更。
 PowerShell のデフォルト（`TabCompletePrevious`）の挙動を除去する
 #>
-Remove-PSReadLineKeyHandler -Key Shift+Tab
+Remove-PSReadLineKeyHandler -Chord Shift+Tab
 
 # ------------- Directories -------------
 
