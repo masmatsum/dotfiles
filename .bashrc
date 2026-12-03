@@ -42,6 +42,29 @@ _git_all_repo_diff_status() {
 #  _git_all_repo_diff_status {SOME_PROJECT_DIR}
 #}
 
+# `git worktree add <path> ...` をラップしたコマンド。
+# 引数として suffix を指定すると、カレントディレクトリー（Gitリポジトリー）と同じ階層に、元ディレクトリと同じ prefix を持つワークツリーを作成する
+#
+# 呼び出しイメージ
+# ```
+# cd repo-a
+# git-worktree-add __2 feature/a
+# ```
+# # => `git worktree add ../repo-a__2 feature/a` が実行される
+#
+git-worktree-add() {
+    local suffix="$1"
+    shift
+
+    local repo_root
+    repo_root="$(git rev-parse --show-toplevel)" || return 1
+
+    local repo_name
+    repo_name="$(basename "$repo_root")"
+
+    git worktree add "../${repo_name}${suffix}" "$@"
+}
+
 
 # Generate .gif from .mov
 # Example: 
