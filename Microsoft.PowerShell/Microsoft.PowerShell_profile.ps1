@@ -68,6 +68,15 @@ function Get-DockerContainerSummary {
     docker ps --format "table {{.ID}}\t{{.Names}}\t{{.Status}}\t{{truncate .Ports 25}}\t{{.Image}}" @args
 }
 Set-Alias -Name dockerPsSimple -Value Get-DockerContainerSummary
+<#
+参考：
+docker の `--format` オプションで指定可能なフィールドは、以下を参照
+https://docs.docker.com/reference/cli/docker/container/ls/#format
+
+Format command については、以下を参照
+[Format command and log output | Docker Docs]
+https://docs.docker.com/engine/cli/formatting/
+#>
 
 # ------------- Version control (Git) -------------
 
