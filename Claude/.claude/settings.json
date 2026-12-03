@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sed -n *)",
+      "Bash(sed 's/*/*/')",
+      "Bash(sed -n '/*/,/*/p' src/*)",
+      "Bash(grep *)",
+      "Bash(docker ps *)",
+      "Bash(docker compose ps *)",
+      "Bash(echo \"exit=$?\")",
+      "Bash(git reflog *)"
+    ],
+    "deny": [
+      "Bash(git push *)",
+      "Bash(sed -i*)",
+      "Bash(sed * -i*)"
+    ],
+    "ask": [
+    ]
+  },
+  "effortLevel": "medium",
+  "theme": "dark"
+}
