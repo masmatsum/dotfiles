@@ -18,10 +18,12 @@ Remove-PSReadLineKeyHandler -Chord Shift+Tab
 
 # ------------- Directories -------------
 
-# 参考： ホームディレクトリーの指定方法の例
-# - "C:/Users/$env:USERNAME"
-# - "$HOME"
-# - "$env:USERPROFILE"
+<#
+参考： ホームディレクトリーの指定方法の例
+- "C:/Users/$env:USERNAME"
+- "$HOME"
+- "$env:USERPROFILE"
+#>
 
 # 各種開発プロジェクトを格納するディレクトリー
 # （※実際のフォルダー構成にしたがって記述する）
