@@ -35,12 +35,13 @@
 #	email = xxx@example.com
 
 # GitHub CLI (gh) を Git の認証情報ヘルパーにする
+# ※ `gh` に PATH が通っている必要がある（通っていない場合はフルパス指定に変える）
 [credential "https://github.com"]
 	helper = 
-	helper = !'C:/Program Files/GitHub CLI/gh.exe' auth git-credential
+	helper = !gh auth git-credential
 [credential "https://gist.github.com"]
 	helper = 
-	helper = !'C:/Program Files/GitHub CLI/gh.exe' auth git-credential
+	helper = !gh auth git-credential
 
 [merge]
 	conflictStyle = diff3
